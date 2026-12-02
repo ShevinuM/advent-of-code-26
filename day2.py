@@ -28,16 +28,12 @@ counts = dict(+Counter(inp))
 ranks = [steps[char] for char in characters_in_program]
 characters_in_program_sorted_ascending = characters_in_program[np.argsort(ranks)]
 print(characters_in_program_sorted_ascending)
-cipsal = len(characters_in_program_sorted_ascending)
+num_chars_minus_one = len(characters_in_program_sorted_ascending)
 charFirst = characters_in_program_sorted_ascending[0]
 final = charFirst * counts[charFirst]
-for right in range(cipsal - 1, 0, -1):
+for right in range(num_chars_minus_one - 1, 0, -1):
     charRight = characters_in_program_sorted_ascending[right]
     final += charRight * counts[charRight]
 final_program = np.array(list(final))
 print(final_program)
 print(f"Part 2 -> {calculate_distance(final_program)}")
-
-
-# vrvbvg
-# r g b v
